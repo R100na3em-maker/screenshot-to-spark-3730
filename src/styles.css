@@ -32,6 +32,15 @@
  */
 
 @theme inline {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Syne", "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --color-brand: var(--brand);
+  --color-brand-bright: var(--brand-bright);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-ink: var(--ink);
+  --shadow-card: 0 1px 2px color-mix(in oklab, var(--ink) 6%, transparent), 0 12px 32px -18px color-mix(in oklab, var(--ink) 25%, transparent);
+  --shadow-elegant: 0 30px 60px -28px color-mix(in oklab, var(--ink) 45%, transparent);
+  --shadow-brand: 0 14px 30px -12px color-mix(in oklab, var(--brand) 60%, transparent);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -75,26 +84,31 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --radius: 0.875rem;
+  /* LINQO identity: navy, red, white */
+  --ink: oklch(0.27 0.112 265.3);
+  --brand: oklch(0.56 0.228 24.6);
+  --brand-bright: oklch(0.66 0.22 24.6);
+  --brand-foreground: oklch(0.99 0 0);
+  --background: oklch(0.99 0.003 255);
+  --foreground: oklch(0.2 0.06 265);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: oklch(0.2 0.06 265);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --primary: oklch(0.27 0.112 265.3);
+  --primary-foreground: oklch(0.99 0.003 255);
+  --secondary: oklch(0.965 0.01 258);
+  --secondary-foreground: oklch(0.26 0.09 265);
+  --muted: oklch(0.965 0.01 258);
+  --muted-foreground: oklch(0.47 0.04 262);
+  --accent: oklch(0.95 0.015 258);
+  --accent-foreground: oklch(0.26 0.09 265);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --border: oklch(0.91 0.015 258);
+  --input: oklch(0.91 0.015 258);
+  --ring: oklch(0.56 0.215 26);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -154,5 +168,68 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
   }
+}
+
+/* Navy hero surface with a faint red glow */
+@utility bg-hero {
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, color-mix(in oklab, var(--brand) 28%, transparent), transparent 60%),
+    linear-gradient(160deg, var(--ink) 0%, oklch(0.2 0.09 265.3) 100%);
+}
+
+/* Concentric rings, a nod to the NFC tap signal */
+@utility hero-rings {
+  border-radius: 9999px;
+  background: repeating-radial-gradient(
+    circle at center,
+    transparent 0 46px,
+    color-mix(in oklab, var(--primary-foreground) 9%, transparent) 46px 47px
+  );
+  mask-image: radial-gradient(circle at center, black 20%, transparent 70%);
+  pointer-events: none;
+}
+
+@utility placeholder-tile {
+  background:
+    radial-gradient(circle at 50% 120%, color-mix(in oklab, var(--brand) 35%, transparent), transparent 55%),
+    linear-gradient(150deg, var(--ink), oklch(0.19 0.085 265.3));
+}
+
+@utility nfc-rings {
+  background: repeating-radial-gradient(
+    circle at 50% 50%,
+    transparent 0 28px,
+    color-mix(in oklab, var(--primary-foreground) 8%, transparent) 28px 29px
+  );
+  mask-image: radial-gradient(circle at center, black 10%, transparent 75%);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+@utility rise-1 {
+  animation-delay: 0.12s;
+}
+@utility rise-2 {
+  animation-delay: 0.24s;
+}
+@utility rise-3 {
+  animation-delay: 0.36s;
 }

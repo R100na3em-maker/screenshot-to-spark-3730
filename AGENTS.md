@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Product content lives only in `src/data/products.ts` and brand/contact details in `src/data/site.ts`; pages read from them. Why: the owner must be able to edit content in one place.
+- WhatsApp links are built only through `src/lib/whatsapp.ts`. Why: one place for the number and message wording, covered by a test.
