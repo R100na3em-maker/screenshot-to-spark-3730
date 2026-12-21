@@ -1,23 +1,26 @@
 import type { Product } from "@/data/products";
 
-// Shows the product photo when one is set in src/data/products.ts,
+// Shows one of the product photos set in src/data/products.ts (the first by default),
 // otherwise a clearly labelled placeholder (never a made-up product picture).
 export function ProductImage({
   product,
+  index = 0,
   priority = false,
   className = "",
 }: {
   product: Product;
+  index?: number;
   priority?: boolean;
   className?: string;
 }) {
-  if (product.image) {
+  const photo = product.photos[index] ?? product.photos[0];
+  if (photo) {
     return (
       <img
-        src={product.image}
-        alt={product.imageAlt ?? product.name}
-        width={1024}
-        height={1024}
+        src={photo.src}
+        alt={photo.alt}
+        width={1200}
+        height={1200}
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : "auto"}
         decoding="async"

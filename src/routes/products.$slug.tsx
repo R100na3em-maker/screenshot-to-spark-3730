@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
 import { WhatsAppIcon } from "@/components/Icons";
 import { ProductCard } from "@/components/ProductCard";
-import { ProductImage } from "@/components/ProductImage";
+import { ProductGallery } from "@/components/ProductGallery";
 import { btnBrand, btnNavy, container, eyebrow } from "@/components/ui-classes";
 import { getCategory, getProduct, products } from "@/data/products";
 import { productWhatsappUrl } from "@/lib/whatsapp";
@@ -26,12 +26,6 @@ export const Route = createFileRoute("/products/$slug")({
         { property: "og:description", content: product.summary },
         { property: "og:type", content: "product" },
         { name: "twitter:card", content: "summary_large_image" },
-        ...(product.image?.startsWith("https://")
-          ? [
-              { property: "og:image", content: product.image },
-              { name: "twitter:image", content: product.image },
-            ]
-          : []),
       ],
     };
   },
@@ -91,8 +85,8 @@ function ProductPage() {
         </nav>
 
         <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-16">
-          <div className="aspect-square overflow-hidden rounded-[2rem] shadow-elegant lg:sticky lg:top-28 lg:self-start">
-            <ProductImage product={product} priority />
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <ProductGallery key={product.slug} product={product} />
           </div>
 
           <div className="min-w-0">
@@ -115,6 +109,18 @@ function ProductPage() {
             </p>
 
             <div className="mt-12 border-t border-border pt-8">
+              <h2 className="font-display text-xl font-bold">Design details</h2>
+              <ul className="mt-5 space-y-3">
+                {product.features.map((f) => (
+                  <li key={f} className="flex gap-3 text-foreground">
+                    <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-brand" />
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-10 border-t border-border pt-8">
               <h2 className="font-display text-xl font-bold">Customization options</h2>
               <ul className="mt-5 space-y-3">
                 {product.customization.map((c) => (
