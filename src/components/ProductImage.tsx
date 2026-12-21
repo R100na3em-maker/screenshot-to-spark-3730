@@ -16,6 +16,8 @@ export function ProductImage({
       <img
         src={product.image}
         alt={product.imageAlt ?? product.name}
+        width={1024}
+        height={1024}
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : "auto"}
         decoding="async"

@@ -11,7 +11,7 @@ export function ProductCard({ product }: { product: Product }) {
       params={{ slug: product.slug }}
       className="group flex flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-card transition duration-500 hover:-translate-y-1 hover:shadow-elegant focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
     >
-      <div className="aspect-[4/3] overflow-hidden">
+      <div className="aspect-square overflow-hidden">
         <div className="size-full transition duration-700 group-hover:scale-105">
           <ProductImage product={product} />
         </div>

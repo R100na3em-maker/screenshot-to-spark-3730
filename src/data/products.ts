@@ -1,6 +1,15 @@
 // All product content lives in this file. To change a product, edit its entry below.
-// To add a photo: upload it, then set `image` to its URL and `imageAlt` to a short description.
+// To change a photo: upload the new one, then point `image` at it and update `imageAlt`.
 // Products without an `image` show a clearly labelled "photo coming soon" placeholder.
+
+import photo1 from "@/assets/products/nfc-app-display-stand.webp.asset.json";
+import photo2 from "@/assets/products/google-review-3d-nfc-display.webp.asset.json";
+import photo3 from "@/assets/products/restaurant-nfc-review-stand.webp.asset.json";
+import photo4 from "@/assets/products/nfc-menu-stand.webp.asset.json";
+import photo5 from "@/assets/products/customizable-nfc-qr-stand.webp.asset.json";
+import photo6 from "@/assets/products/pizza-slice-nfc-menu-stand.webp.asset.json";
+import photo7 from "@/assets/products/luna-nfc-display-stand.webp.asset.json";
+import photo8 from "@/assets/products/3-in-1-social-media-nfc-stand.webp.asset.json";
 
 export type CategoryId = "nfc-menu" | "google-review" | "social-media" | "qr-wifi" | "custom-3d";
 
@@ -59,6 +68,8 @@ export const products: Product[] = [
       "NFC programmed to the link you choose",
       "Optional QR code alongside the NFC tap point",
     ],
+    image: photo1.url,
+    imageAlt: "Cream NFC display stand with a barbershop logo, four social app tiles and four NFC tap discs",
   },
   {
     slug: "google-review-3d-nfc-display",
@@ -73,6 +84,8 @@ export const products: Product[] = [
       "NFC programmed to your Google review link",
       "Optional QR code for phones without NFC",
     ],
+    image: photo2.url,
+    imageAlt: "3D Google review display with a multicolor ring, NFC tap point and five stars on a black base",
   },
   {
     slug: "restaurant-nfc-review-stand",
@@ -87,6 +100,8 @@ export const products: Product[] = [
       "NFC programmed to your review link",
       "Optional QR code for phones without NFC",
     ],
+    image: photo3.url,
+    imageAlt: "White restaurant review stand with a purple fork and knife emblem, five stars and a tap to review NFC point",
   },
   {
     slug: "nfc-menu-stand",
@@ -101,6 +116,8 @@ export const products: Product[] = [
       "NFC programmed to your menu link",
       "Optional QR code alongside the NFC tap point",
     ],
+    image: photo4.url,
+    imageAlt: "Round black NFC menu stand with gold cocktail artwork and a tap for menu prompt",
   },
   {
     slug: "customizable-nfc-qr-stand",
@@ -115,6 +132,8 @@ export const products: Product[] = [
       "NFC and QR code set to the link you choose",
       "Your own wording on the display",
     ],
+    image: photo5.url,
+    imageAlt: "Beige arched stand with raised social media icons beside matching QR codes",
   },
   {
     slug: "pizza-slice-nfc-menu-stand",
@@ -129,6 +148,8 @@ export const products: Product[] = [
       "NFC programmed to your menu link",
       "Optional QR code for phones without NFC",
     ],
+    image: photo6.url,
+    imageAlt: "White arched stand with pizza artwork, two app tiles and two NFC discs on a restaurant counter",
   },
   {
     slug: "luna-nfc-display-stand",
@@ -143,6 +164,8 @@ export const products: Product[] = [
       "NFC programmed to the link you choose",
       "Optional QR code alongside the NFC tap point",
     ],
+    image: photo7.url,
+    imageAlt: "Navy NFC card with gold lettering standing in a dark crescent dock on a desk",
   },
   {
     slug: "3-in-1-social-media-nfc-stand",
@@ -157,6 +180,8 @@ export const products: Product[] = [
       "Your choice of three profiles or links",
       "Optional QR codes for phones without NFC",
     ],
+    image: photo8.url,
+    imageAlt: "Dark stand holding a printed card above three round tap points for phone, Instagram and Facebook",
   },
 ];
 
