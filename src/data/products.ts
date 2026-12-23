@@ -57,6 +57,8 @@ export type ProductPhoto = { src: string; alt: string };
 
 export type Product = {
   slug: string;
+  /** Retail price in Egyptian pounds. Null means the owner has not set a price yet. */
+  priceEGP: number | null;
   name: string;
   category: CategoryId;
   summary: string;
@@ -69,6 +71,7 @@ export type Product = {
 export const products: Product[] = [
   {
     slug: "nfc-app-display-stand",
+    priceEGP: null,
     name: "NFC App Display Stand",
     category: "social-media",
     summary: "A counter stand with your logo, app icons and a tap point for each link.",
@@ -94,6 +97,7 @@ export const products: Product[] = [
   },
   {
     slug: "google-review-3d-nfc-display",
+    priceEGP: null,
     name: "Google Review 3D NFC Display",
     category: "google-review",
     summary: "A bold multicolor desktop display that opens your Google review page with a tap.",
@@ -118,6 +122,7 @@ export const products: Product[] = [
   },
   {
     slug: "restaurant-nfc-review-stand",
+    priceEGP: null,
     name: "Restaurant NFC Review Stand",
     category: "google-review",
     summary: "A clean A6 tabletop sign that gets a review with one tap.",
@@ -144,6 +149,7 @@ export const products: Product[] = [
   },
   {
     slug: "nfc-menu-stand",
+    priceEGP: null,
     name: "NFC Menu Stand",
     category: "nfc-menu",
     summary: "A round tabletop stand that opens your digital menu with a tap.",
@@ -170,6 +176,7 @@ export const products: Product[] = [
   },
   {
     slug: "customizable-nfc-qr-stand",
+    priceEGP: null,
     name: "Customizable NFC QR Stand",
     category: "qr-wifi",
     summary: "An angled counter stand with a tap point and a raised QR code for any link.",
@@ -197,6 +204,7 @@ export const products: Product[] = [
   },
   {
     slug: "pizza-slice-nfc-menu-stand",
+    priceEGP: null,
     name: "Pizza Slice NFC Menu Stand",
     category: "nfc-menu",
     summary: "A pizza-slice table stand with tap points for your menu and Wi-Fi.",
@@ -221,6 +229,7 @@ export const products: Product[] = [
   },
   {
     slug: "luna-nfc-display-stand",
+    priceEGP: null,
     name: "Luna NFC Display Stand",
     category: "custom-3d",
     summary: "A sleek display with swappable tap icons, a logo spot and a card holder.",
@@ -247,6 +256,7 @@ export const products: Product[] = [
   },
   {
     slug: "3-in-1-social-media-nfc-stand",
+    priceEGP: null,
     name: "3-in-1 Social Media NFC Stand",
     category: "social-media",
     summary: "Three tap points for three of your social profiles on a single stand.",
