@@ -28,6 +28,15 @@ export function ProductCard({ product }: { product: Product }) {
         <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
           {product.summary}
         </p>
+        <p className="mt-4 font-display text-lg font-bold text-foreground" dir="ltr">
+          {product.priceEGP === null
+            ? "Price on request"
+            : new Intl.NumberFormat("en-EG", {
+                style: "currency",
+                currency: "EGP",
+                maximumFractionDigits: 0,
+              }).format(product.priceEGP)}
+        </p>
         <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-foreground">
           View design
           <ArrowIcon className="size-4 transition duration-300 group-hover:translate-x-1" />
