@@ -95,6 +95,15 @@ function ProductPage() {
               {product.name}
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{product.description}</p>
+            <p className="mt-5 font-display text-2xl font-extrabold text-foreground" dir="ltr">
+              {product.priceEGP === null
+                ? "Price on request"
+                : new Intl.NumberFormat("en-EG", {
+                    style: "currency",
+                    currency: "EGP",
+                    maximumFractionDigits: 0,
+                  }).format(product.priceEGP)}
+            </p>
 
             <a
               href={productWhatsappUrl(product.name)}
