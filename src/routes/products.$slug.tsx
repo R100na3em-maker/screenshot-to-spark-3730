@@ -92,7 +92,7 @@ function ProductPage() {
           </div>
 
           <div className="min-w-0">
-            {category ? <p className={eyebrow}>{category.name}</p> : null}
+            {category ? <p className={eyebrow}>{categoryName(category.id, category.name)}</p> : null}
             <h1 className="mt-3 font-display text-3xl font-extrabold leading-tight wrap-break-word md:text-5xl">
               {product.name}
             </h1>
@@ -108,7 +108,7 @@ function ProductPage() {
             </p>
 
             <a
-              href={productWhatsappUrl(product.name)}
+              href={productWhatsappUrl(productName(product.slug, product.name))}
               target="_blank"
               rel="noopener noreferrer"
               className={`${btnBrand} mt-8 w-full px-8 py-4 text-base uppercase tracking-[0.16em] sm:w-auto`}
@@ -116,7 +116,7 @@ function ProductPage() {
               <WhatsAppIcon /> {t("getDesign")}
             </a>
             <p className="mt-3 text-sm text-muted-foreground">
-              Opens WhatsApp with a message about this design, ready to send.
+              {locale === "ar" ? "سيتم فتح واتساب برسالة عن هذا المنتج، جاهزة للإرسال." : "Opens WhatsApp with a message about this design, ready to send."}
             </p>
 
             <div className="mt-12 border-t border-border pt-8">
