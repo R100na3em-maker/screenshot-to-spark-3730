@@ -75,7 +75,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-primary-foreground/10">
         <p className={`${container} py-6 text-xs text-primary-foreground/50`}>
-          © {new Date().getFullYear()} LINQO. {t("allRights") ?? "All rights reserved."}
+          © {new Date().getFullYear()} LINQO. {t("allRights")}
         </p>
       </div>
     </footer>
