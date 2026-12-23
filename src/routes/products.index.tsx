@@ -3,6 +3,7 @@ import { ContactBand } from "@/components/ContactBand";
 import { ProductCard } from "@/components/ProductCard";
 import { container, eyebrow } from "@/components/ui-classes";
 import { categories, isCategoryId, products } from "@/data/products";
+import { useLocale } from "@/lib/locale";
 
 const title = "Designs — NFC Stands, Review Displays & QR Stands | LINQO";
 const description =
@@ -33,6 +34,7 @@ const chipOff = "border-border bg-card text-foreground hover:border-primary";
 
 function ProductsPage() {
   const { category } = Route.useSearch();
+  const { locale, t, categoryName } = useLocale();
   const active = isCategoryId(category) ? category : undefined;
   const shown = active ? products.filter((p) => p.category === active) : products;
 
@@ -40,13 +42,12 @@ function ProductsPage() {
     <>
       <section className="bg-hero text-primary-foreground">
         <div className={`${container} py-16 md:py-24`}>
-          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-brand-bright">Catalog</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-brand-bright">{t("catalog")}</p>
           <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight md:text-6xl">
-            Our designs
+            {t("ourDesigns")}
           </h1>
           <p className="mt-4 max-w-xl text-primary-foreground/70">
-            Every design can be customized with your logo and brand colors. Pick one you like and
-            message us to make it yours.
+            {locale === "ar" ? "يمكن تخصيص كل تصميم بشعارك وألوان علامتك التجارية. اختر التصميم المناسب وتواصل معنا لتنفيذه." : "Every design can be customized with your logo and brand colors. Pick one you like and message us to make it yours."}
           </p>
         </div>
       </section>
@@ -54,7 +55,7 @@ function ProductsPage() {
       <section className={`${container} py-12 md:py-16`}>
         <nav aria-label="Categories" className="flex flex-wrap gap-2">
           <Link to="/products" search={{}} className={`${chip} ${active ? chipOff : chipOn}`} aria-current={active ? undefined : "page"}>
-            All designs
+            {t("allDesigns")}
           </Link>
           {categories.map((c) => (
             <Link
@@ -64,13 +65,13 @@ function ProductsPage() {
               className={`${chip} ${active === c.id ? chipOn : chipOff}`}
               aria-current={active === c.id ? "page" : undefined}
             >
-              {c.name}
+              {categoryName(c.id, c.name)}
             </Link>
           ))}
         </nav>
 
         <p className={`${eyebrow} mt-10`}>
-          {shown.length} {shown.length === 1 ? "design" : "designs"}
+          {shown.length} {shown.length === 1 ? t("design") : t("designsCount")}
         </p>
         <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((p) => (
