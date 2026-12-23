@@ -5,6 +5,7 @@ import { ProductGallery } from "@/components/ProductGallery";
 import { btnBrand, btnNavy, container, eyebrow } from "@/components/ui-classes";
 import { getCategory, getProduct, products } from "@/data/products";
 import { productWhatsappUrl } from "@/lib/whatsapp";
+import { useLocale } from "@/lib/locale";
 
 export const Route = createFileRoute("/products/$slug")({
   loader: ({ params }) => {
@@ -61,6 +62,7 @@ function ProductError({ error }: ErrorComponentProps) {
 
 function ProductPage() {
   const { product } = Route.useLoaderData();
+  const { locale, t, categoryName, productName, productSummary } = useLocale();
   const category = getCategory(product.category);
   const related = products
     .filter((p) => p.slug !== product.slug)
@@ -72,13 +74,13 @@ function ProductPage() {
       <section className={`${container} py-10 md:py-16`}>
         <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
           <Link to="/products" className="transition hover:text-foreground">
-            Designs
+            {t("designs")}
           </Link>
           {category ? (
             <>
               <span className="mx-2">/</span>
               <Link to="/products" search={{ category: category.id }} className="transition hover:text-foreground">
-                {category.name}
+                {categoryName(category.id, category.name)}
               </Link>
             </>
           ) : null}
@@ -94,11 +96,11 @@ function ProductPage() {
             <h1 className="mt-3 font-display text-3xl font-extrabold leading-tight wrap-break-word md:text-5xl">
               {product.name}
             </h1>
-            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{product.description}</p>
+            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{locale === "ar" ? productSummary(product.slug, product.description) : product.description}</p>
             <p className="mt-5 font-display text-2xl font-extrabold text-foreground" dir="ltr">
               {product.priceEGP === null
-                ? "Price on request"
-                : new Intl.NumberFormat("en-EG", {
+                ? t("priceOnRequest")
+                : new Intl.NumberFormat(locale === "ar" ? "ar-EG" : "en-EG", {
                     style: "currency",
                     currency: "EGP",
                     maximumFractionDigits: 0,
@@ -111,14 +113,14 @@ function ProductPage() {
               rel="noopener noreferrer"
               className={`${btnBrand} mt-8 w-full px-8 py-4 text-base uppercase tracking-[0.16em] sm:w-auto`}
             >
-              <WhatsAppIcon /> Get this design
+              <WhatsAppIcon /> {t("getDesign")}
             </a>
             <p className="mt-3 text-sm text-muted-foreground">
               Opens WhatsApp with a message about this design, ready to send.
             </p>
 
             <div className="mt-12 border-t border-border pt-8">
-              <h2 className="font-display text-xl font-bold">Design details</h2>
+              <h2 className="font-display text-xl font-bold">{t("designDetails")}</h2>
               <ul className="mt-5 space-y-3">
                 {product.features.map((f) => (
                   <li key={f} className="flex gap-3 text-foreground">
@@ -130,7 +132,7 @@ function ProductPage() {
             </div>
 
             <div className="mt-10 border-t border-border pt-8">
-              <h2 className="font-display text-xl font-bold">Customization options</h2>
+              <h2 className="font-display text-xl font-bold">{t("customization")}</h2>
               <ul className="mt-5 space-y-3">
                 {product.customization.map((c) => (
                   <li key={c} className="flex gap-3 text-foreground">
@@ -142,7 +144,7 @@ function ProductPage() {
             </div>
 
             <div className="mt-10 rounded-3xl bg-secondary p-6 md:p-8">
-              <h2 className="font-display text-xl font-bold">Your logo, your colors</h2>
+              <h2 className="font-display text-xl font-bold">{t("logoColors")}</h2>
               <p className="mt-3 leading-relaxed text-muted-foreground">
                 Every LINQO design is made to order for your business. Send us your logo and brand
                 colors on WhatsApp and we'll tailor this design to match your identity.
@@ -154,7 +156,7 @@ function ProductPage() {
 
       <section className="bg-secondary py-16 md:py-24">
         <div className={container}>
-          <h2 className="font-display text-2xl font-extrabold md:text-4xl">More designs</h2>
+          <h2 className="font-display text-2xl font-extrabold md:text-4xl">{t("moreDesigns")}</h2>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((p) => (
               <ProductCard key={p.slug} product={p} />
