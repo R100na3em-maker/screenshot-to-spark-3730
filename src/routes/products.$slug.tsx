@@ -94,7 +94,7 @@ function ProductPage() {
           <div className="min-w-0">
             {category ? <p className={eyebrow}>{categoryName(category.id, category.name)}</p> : null}
             <h1 className="mt-3 font-display text-3xl font-extrabold leading-tight wrap-break-word md:text-5xl">
-              {product.name}
+              {productName(product.slug, product.name)}
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{locale === "ar" ? productSummary(product.slug, product.description) : product.description}</p>
             <p className="mt-5 font-display text-2xl font-extrabold text-foreground" dir="ltr">
