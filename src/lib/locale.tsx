@@ -24,7 +24,7 @@ const messages = {
     tapText: "NFC built into every display, so a customer's phone opens your menu, reviews or profiles in a single tap.",
     printedText: "From clean counter stands to sculptural shapes, each piece is designed and printed around your idea.",
     yoursText: "Your logo, your colors, your link. Every design is customized to carry your brand.",
-    priceLabel: "Price",
+    priceLabel: "Price", allRights: "All rights reserved.",
   },
   ar: {
     home: "الرئيسية", designs: "المنتجات", about: "من نحن", contact: "تواصل معنا",
@@ -47,7 +47,7 @@ const messages = {
     tapText: "تقنية NFC مدمجة في كل ستاند، ليفتح هاتف العميل المنيو أو التقييمات أو حساباتك بلمسة واحدة.",
     printedText: "من ستاندات الكاونتر البسيطة إلى الأشكال المميزة، نصمم ونطبع كل قطعة حسب فكرتك.",
     yoursText: "شعارك وألوانك ورابطك. كل تصميم مخصص ليعبر عن علامتك التجارية.",
-    priceLabel: "السعر",
+    priceLabel: "السعر", allRights: "جميع الحقوق محفوظة.",
   },
 } as const;
 
